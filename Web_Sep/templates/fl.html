@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepsis Detection Portal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 50px 0;
+            text-align: center;
+        }
+        h1 {
+            font-size: 4em;
+            margin: 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+        p {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: fadeIn 3s ease-in-out;
+        }
+        .button {
+            background: #f45b69;
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 30px;
+            animation: pulse 2s infinite;
+        }
+        .button:hover {
+            background: #e04357;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .form-section {
+            margin-top: 50px;
+            animation: slideIn 3s ease-in-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .form-section input[type="text"],
+        .form-section input[type="file"] {
+            width: 60%;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 25px;
+            border: none;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        .result-section {
+            display: none;
+            margin-top: 50px;
+            animation: appear 2s ease-in-out;
+        }
+        @keyframes appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .result-section.active {
+            display: block;
+        }
+        .result-box {
+            background: #FCF8F3;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 2s ease-in-out;
+            color: #000000;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); }
+            to { transform: scale(1); }
+        }
+        .result-header {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .result-content {
+            text-align: left;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Sepsis Detection Portal</h1>
+        <p>Experience the future of predictive healthcare technology.</p>
+        <button class="button" onclick="showForm()">Get Started</button>
+
+        <div id="formSection" class="form-section" style="display: none;">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="text" name="summary_text" placeholder="Enter medical summary text here..."><br>
+                <input type="file" name="pdf_file" accept="application/pdf"><br>
+                <button class="button" type="submit">Predict Sepsis</button>
+            </form>
+        </div>
+
+        {% if prediction %}
+        <div id="resultSection" class="result-section active">
+            <div class="result-box">
+                <div class="result-header">
+                    {% if prediction == 'Yes' %}
+                        Sepsis Detected
+                    {% else %}
+                        Sepsis Not Detected
+                    {% endif %}
+                </div>
+                
+                <div class="result-content">
+                    {% if prediction == 'Yes' %}
+                        <p><strong>Actions to be Taken Immediately:</strong></p>
+                        <ul>
+                            <li>Administer broad-spectrum antibiotics as per protocol.</li>
+                            <li>Initiate fluid resuscitation to maintain blood pressure.</li>
+                            <li>Monitor vital signs continuously.</li>
+                            <li>Consult with an infectious disease specialist.</li>
+                        </ul>
+                        <p><strong>Food Plan:</strong></p>
+                        <ul>
+                            <li>High-protein, low-carb meals.</li>
+                            <li>Avoid processed foods and sugars.</li>
+                            <li>Include plenty of fresh fruits and vegetables.</li>
+                            <li>Stay hydrated with clear fluids.</li>
+                        </ul>
+                        <p><strong>Exercise Recommendations:</strong></p>
+                        <ul>
+                            <li>Limit physical activity until stabilized.</li>
+                            <li>Engage in light stretching and breathing exercises.</li>
+                            <li>Avoid strenuous activities.</li>
+                        </ul>
+                    {% else %}
+                        <p><strong>Precautions:</strong></p>
+                        <ul>
+                            <li>Stay up-to-date with vaccinations.</li>
+                            <li>Practice proper hand hygiene.</li>
+                            <li>Avoid contact with people who are sick.</li>
+                            <li>Manage chronic conditions effectively.</li>
+                        </ul>
+                        <p><strong>Normal Exercise:</strong></p>
+                        <ul>
+                            <li>Engage in daily 30-minute walks.</li>
+                            <li>Practice yoga or tai chi for flexibility.</li>
+                            <li>Incorporate strength training twice a week.</li>
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function showForm() {
+            document.getElementById('formSection').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+

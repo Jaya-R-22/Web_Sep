@@ -1,0 +1,83 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+.hero{
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(images/Log_bg.jpg);
+    background-position: center;
+    background-size: cover;
+    padding: 10px 10%;
+    overflow: hidden;
+}
+nav{
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo {
+    width: 80px; /* Adjust the size as needed */
+    height: 80px; /* Ensure the height is equal to the width for a perfect circle */
+    border-radius: 50%; /* This makes the element circular */
+    object-fit: cover; /* Ensures the image fills the container without distortion */
+    overflow: hidden; /* Hides any overflow to maintain the circular shape */
+}
+nav ul li{
+    display: inline-block;
+    list-style: none;
+    margin: 10px 15px;
+}
+nav ul li a{
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 400;
+}
+.login-btn{
+    text-decoration: none;
+    color: #ffffff;
+    margin-right: 15px;
+    font-weight: 400;
+}
+.btn{
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 40px;
+    color: #000000;
+    background-image: linear-gradient(45deg, #00C9FF, #87f592);
+    font-size: 14px;
+    border-radius: 30px;
+    border-top-right-radius: 0;
+    transition: 0.5s;
+}
+.content{
+    margin-top: 10%;
+    max-width: 600px;
+}
+.content h1{
+    font-size: 70px;
+    font-style: oblique;
+    color: #000000
+}
+.content p{
+    margin: 10px 0 30px;
+    color: #ffffff;
+    animation-delay: 0.5s;
+}
+.btn:hover{
+    border-top-right-radius: 30px;
+}
+.anim{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: moveup 0.5s linear forwards;
+}
+@keyframes moveup{
+    100%{
+        opacity: 1;
+        transform: translateY(0px)
+    }
+}
